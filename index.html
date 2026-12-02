@@ -657,9 +657,9 @@ const TPL={
  lab:{n:'調査ファイル',desc:'書類フォルダ風。クリップで留めた顔写真、記入欄の表、丸い判子。右に全身。',def:{clip:0},d(c,W,H){
   const t=TH();bgPaper(c,W,H,mix(S.main,S.paper,.5),mix(S.main,S.paper,.34));
   c.lineWidth=3;c.strokeStyle=t.ink;
-  rr(c,50,24,Math.min(540,W*.44),110,20);c.fillStyle=t.paper;c.fill();c.stroke();
-  rr(c,50,96,W-100,H-136,20);c.fill();c.stroke();
-  c.fillStyle=t.paper;c.fillRect(54,92,Math.min(540,W*.44)-8,12);
+  const tr=50+Math.min(540,W*.44),fr=W-50,fb=H-40;
+  c.beginPath();c.moveTo(50,44);c.arcTo(50,24,tr,24,20);c.arcTo(tr,24,tr,96,20);c.lineTo(tr,96);c.arcTo(fr,96,fr,fb,20);c.arcTo(fr,fb,50,fb,20);c.arcTo(50,fb,50,24,20);c.closePath();
+  c.lineJoin='round';c.fillStyle=t.paper;c.fill();c.stroke();
   sysH(c,80,62,Math.min(480,W*.38),54,30,t.ink);
   palette(c,W-60,36,38,'right');
   const L=96,lw=Math.round(W*.44)-60;
