@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>立ち絵ディスプレイメーカー｜うちよそ研究所</title>
-<meta name="description" content="TRPGの立ち絵ディスプレイ（4:3／3:4）を、テンプレートに当てはめて作れる、ブラウザで動くツール。シナリオタイトル・HO・英字名付きでPNGに書き出せます。">
+<meta name="description" content="TRPGの立ち絵ディスプレイ（縦・正方形・横）を、テンプレートに当てはめて作れる、ブラウザで動くツール。シナリオタイトル・HO・英字名付きでPNGに書き出せます。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- フォントはすべて SIL Open Font License（商用利用・画像への埋め込み可）。ステータス欄は廃止済み。QRは外部ライブラリなしで生成します。 -->
+<!-- フォントはすべて SIL Open Font License（商用利用・画像への埋め込み可）。QRは外部ライブラリなしで生成します -->
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700&family=Zen+Old+Mincho:wght@400;700&family=Noto+Serif+JP:wght@400;700&family=Kaisei+Decol:wght@400;700&family=Yuji+Syuku&family=Zen+Antique&family=Noto+Sans+JP:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Maru+Gothic:wght@400;700&family=M+PLUS+Rounded+1c:wght@400;700&family=Dela+Gothic+One&family=Reggae+One&family=Klee+One:wght@400;600&family=Zen+Kurenaido&family=Hachi+Maru+Pop&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Bodoni+Moda:ital,wght@0,500;0,700;1,500;1,700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--pink:#f08aa8;--pink-deep:#d9547e;--pink-soft:#fde7ee;--pink-pale:#fff5f8;--ink:#4a3b42;--muted:#8a7881;--line:#f3d3dd}
@@ -95,7 +95,7 @@ details[open]>summary{background:var(--pink-soft);margin-bottom:6px}
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="#fde7ee" stroke="#f08aa8" stroke-width="2"/><circle cx="16" cy="12" r="4.6" fill="#f08aa8"/><path d="M7.5 25c.8-5 4.2-7.6 8.5-7.6s7.7 2.6 8.5 7.6z" fill="#f08aa8"/><circle cx="24" cy="8" r="2.6" fill="#d9547e"/></svg>
       立ち絵ディスプレイメーカー
     </div>
-    <span class="tag">立ち絵ディスプレイ（4:3／3:4）をPNGに。画像は外部に送信されません。</span>
+    <span class="tag">立ち絵ディスプレイ（3:4／1:1／4:3）をPNGに。画像は外部に送信されません。</span>
     <button id="pickImg">立ち絵を選ぶ</button>
     <button id="newAll" class="danger">新規</button>
     <button id="tipsBtn" type="button">使い方</button>
@@ -115,6 +115,9 @@ details[open]>summary{background:var(--pink-soft);margin-bottom:6px}
   <aside id="side">
     <details open>
       <summary>テンプレート</summary>
+      <span class="sub">形（比率）</span>
+      <div class="chips" data-seg="ratio"><button class="chip" data-v="p">縦 3:4</button><button class="chip" data-v="s">正方形 1:1</button><button class="chip" data-v="l">横 4:3</button></div>
+      <span class="sub">デザイン（どの形でも使えます）</span>
       <div class="chips" id="tplList" data-seg="tpl"></div>
       <div class="hint" id="tplHint"></div>
       <span class="sub">マイテンプレート（今の配置を保存して使い回す）</span>
@@ -158,7 +161,7 @@ details[open]>summary{background:var(--pink-soft);margin-bottom:6px}
       <div class="f"><label>ロゴの位置・縦</label><div class="rg"><input type="range" data-k="logo.y" min="-50" max="50" step="0.5"><output></output></div></div>
       <span class="sub">ロゴ画像の色</span>
       <div class="chips" data-seg="logo.tint"><button class="chip" data-v="none">そのまま</button><button class="chip" data-v="white">白にする</button><button class="chip" data-v="black">黒にする</button></div>
-      <div class="hint">ロゴ画像を入れると、システム名の飾り文字の代わりに画像が出ます（背景透過のPNGがおすすめ）。コミックには、システム名を出す場所がありません。</div>
+      <div class="hint">ロゴ画像を入れると、システム名の飾り文字の代わりに画像が出ます（背景透過のPNGがおすすめ）。ロゴの大きさと位置は、下のスライダーで調整できます。</div>
       <div class="f"><label><input type="checkbox" data-k="show.edition">版・数字</label><input type="text" data-k="edition" placeholder="例：06"></div>
       <div class="f"><label><input type="checkbox" data-k="show.tag">ラベル</label><input type="text" data-k="tag" placeholder="例：PLAY CHARACTER"></div>
     </details>
@@ -226,7 +229,7 @@ details[open]>summary{background:var(--pink-soft);margin-bottom:6px}
       <summary>書き出し</summary>
       <div class="f"><label>長辺</label><select data-k="outL" data-num><option value="1200">1200px</option><option value="1600">1600px</option><option value="2400">2400px</option></select></div>
       <div class="row"><button id="exportBtn2" class="primary">PNGで書き出し</button></div>
-      <div class="hint">右下に「うちよそ研究所@utiyoso_uy」の小さなクレジットが入ります。比率は4:3（横）／3:4（縦）のまま書き出されます。作業内容はこのブラウザに自動で保存されます。</div>
+      <div class="hint">右下に「うちよそ研究所@utiyoso_uy」の小さなクレジットが入ります。選んだ形（縦3:4・正方形・横4:3）のまま書き出されます。作業内容はこのブラウザに自動で保存されます。</div>
     </details>
   </aside>
 </main>
@@ -241,7 +244,7 @@ details[open]>summary{background:var(--pink-soft);margin-bottom:6px}
   <div class="dlg terms">
     <h3>使い方</h3>
     <ol>
-      <li>「テンプレート」から、レイアウトを選びます（横4:3／縦3:4）。</li>
+      <li>「テンプレート」で、形（縦3:4・正方形・横4:3）とデザインを選びます。</li>
       <li>「立ち絵を選ぶ」か、画像のドラッグ＆ドロップで立ち絵を入れます。プレビュー上のドラッグ・ホイールで位置と大きさを調整できます。</li>
       <li>「システム」で、英字の飾り文字（CALL OF CTHULHU など）を呼び出します。自由に書き換えられます。</li>
       <li>タイトル・名前・HO・セリフなどを入力します。項目ごとのチェックで、表示のオン・オフができます。同じ絵が「アップ」と「全身」の2か所に出ます。</li>
@@ -338,7 +341,7 @@ const SYSTEMS=[
 
 /* ============ 状態 ============ */
 function DEF(){return{
-  v:3,tpl:'lab',sys:'coc',drag:'main',
+  v:3,tpl:'lab',ratio:'p',sys:'coc',drag:'main',
   title:'シナリオタイトル',sysText:'CALL OF CTHULHU',edition:'06',tag:'NAME',
   name:'キャラクター名',kana:'ふりがな',nameEn:'Name Sample',role:'職業・肩書',org:'所属・組織名',pl:'PL名',badges:'男\n28歳',
   ho:'HO1',hoTitle:'立場・役職',hoDesc:'HOの概要がここに入ります。\n秘匿情報などは伏せ字でも。',
@@ -617,179 +620,236 @@ const titleCols=n=>S.show.title&&S.title.trim()?S.title.trim().split('\n').slice
 const longestOf=a=>a.reduce((p,q)=>[...q].length>[...p].length?q:p,'');
 const pale=()=>mix(S.ink,S.paper,.8);
 /* 縦書き用：文を句点・改行で分け、さらに最大文字数ごとに折る */
-function vChunks(text,max,cols){const out=[];String(text).trim().split(/\n|(?<=。)/).map(s=>s.trim()).filter(Boolean).forEach(s=>{const a=[...s];for(let i=0;i<a.length;i+=max)out.push(a.slice(i,i+max).join(''))});return out.slice(0,cols)}
+function vChunks(text,max,cols){const out=[];String(text).trim().split(/\n|(?<=。)/).map(s=>s.trim()).filter(Boolean).forEach(s=>{const a=[...s];for(let i=0;i<a.length;){let j=i+max;while(j<a.length&&NOSTART.includes(a[j]))j++;out.push(a.slice(i,j).join(''));i=j}});return out.slice(0,cols)}
 
 /* ============ テンプレート ============ */
+/* 比率：縦3:4 / 正方形1:1 / 横4:3。各テンプレートは W,H から配置を組み立てる */
+const SIZES={p:[1200,1600],s:[1400,1400],l:[1600,1200]};
+const darkInk=()=>lum(S.ink)<.5?S.ink:'#111111';
+const circlePath=(c,x,y,r)=>()=>{c.beginPath();c.arc(x,y,r,0,Math.PI*2)};
+/* システム名（横書き）。ロゴ画像があれば画像にする */
+function sysH(c,x,y,maxW,maxH,size,color,align='left',sp=8){
+  if(hasLogo()){const[w]=logoFit(maxW,maxH);logoH(c,align==='right'?x-w:align==='center'?x-w/2:x,y,maxW,maxH);return}
+  const s=sysTxt();if(!s)return;c.font=fntL(size,0,1);const wd=c.measureText(s).width+sp*(s.length-1),k=wd>maxW?maxW/wd:1;spaced(c,s,x,y,size*k,sp*k,color,align)}
+/* 縦書きセリフ。x は右端の列の中心 */
+function vQuote(c,x,y,h,base,o={}){
+  if(!(S.show.quote&&S.quote.trim()))return;let z=base*S.quoteScale,qs;
+  for(;;){const st=S.vquoteStyle==='stair'?3*z*1.6:0;qs=vChunks(S.quote,Math.max(3,Math.floor((h-st)/(z*1.12))),99);if(qs.length<=4||z<=16)break;z*=.94}
+  qs.slice(0,4).forEach((s,i)=>{const xr=x-i*z*1.9,off=vStair(i,z),len=[...s].length*z*1.12;
+    if(o.bar){c.fillStyle=o.bar;c.fillRect(xr-z*.78,y+off-z*.4,z*1.56,len+z*.8)}
+    vtext(c,s,xr,y+off,z,{id:S.fBody,color:o.color||'#ffffff',step:1.12,stroke:o.stroke})})}
+/* 横書きセリフ。下端をそろえて置く */
+function quoteBottom(c,x,bottom,w,fs,lines,color){
+  if(!(S.show.quote&&S.quote.trim()))return;
+  if(S.quoteStyle==='stair'){stairQuote(c,x,0,w,fs,lines,{bottom,maxH:fs*S.quoteScale*8});return}
+  c.font=fnt(fs*S.quoteScale,S.fBody,true);const n=Math.min(lines*2,wrap(c,S.quote.trim(),w-fs*S.quoteScale*.9).length);
+  quoteBar(c,x,bottom-n*fs*S.quoteScale*1.55-fs*.5,w,fs,lines,color)}
+/* ウィンドウ枠 */
+function winBox(c,x,y,w,h,title){
+  const t=TH(),ink=darkInk();c.save();c.shadowColor='rgba(0,0,0,.22)';c.shadowBlur=22;c.shadowOffsetY=10;rr(c,x,y,w,h,18);c.fillStyle=t.paper;c.fill();c.restore();
+  c.save();rr(c,x,y,w,h,18);c.clip();c.fillStyle=ink;c.fillRect(x,y,w,50);c.restore();
+  [t.main,mix(S.sub,'#ffffff',.35),'#ffffff'].forEach((col,i)=>{c.beginPath();c.arc(x+26+i*24,y+25,7,0,7);c.fillStyle=col;c.fill()});
+  lat(c,title,x+104,y+26,22,'#ffffff',{maxW:w-120});rr(c,x,y,w,h,18);c.lineWidth=3;c.strokeStyle=ink;c.stroke()}
+function barcode(c,x,y,w,h,col){c.fillStyle=col;let px=x,i=0;while(px<x+w){const b=2+((i*7+3)%5)*1.6;c.fillRect(px,y,b,h);px+=b+3+((i*5)%3)*1.5;i++}}
+const hoNum=()=>{const m=String(S.ho).match(/\d+/);return m?clamp(parseInt(m[0],10),0,6):3};
+
 const TPL={
- lab:{n:'名札ラボ',r:'縦3:4',desc:'背景にアップ、手前に全身。左に名札カード、右上に縦のタブ。下に大きな淡い文字でHOと英字名。',W:1200,H:1600,def:{clip:0},d(c){
-  const W=1200,H=1600,t=TH();bgPaper(c,W,H);
-  c.fillStyle=mix(S.ink,S.paper,.9);c.fillRect(0,150,W,700);
-  c.strokeStyle=mix(S.ink,S.paper,.7);c.lineWidth=2;c.beginPath();c.moveTo(0,150);c.lineTo(W,150);c.moveTo(0,850);c.lineTo(W,850);c.stroke();
-  drawZoom(c,0,152,760,696,{tint:t.paper,tintA:.35,fill:mix(S.ink,S.paper,.9)});
-  const p=pale(),ho=S.show.ho?(S.ho+' '+S.hoTitle).trim():'';
-  if(ho)txt(c,ho,70,1428,{size:78,id:S.fTitle,color:p,maxW:1000});
-  const en=enLines();if(en.length)lat(c,en.join(' '),60,1535,130,p,{maxW:1070,bold:1});
-  drawMain(c,500,80,680,1440);
-  const sy=sysTxt();
-  if(S.badgeShape==='auto'){rr(c,1040,-60,120,400,44);c.fillStyle=t.main;c.fill();editionBig(c,1100,76,66,t.on,'center');sysMarkV(c,1100,140,26,8,t.on,100,200)}
-  else{emblem(c,1100,112,78,'none');sysMarkV(c,1100,222,26,8,t.ink,100,420)}
-  palette(c,1010,46,40,'right');
-  c.save();c.shadowColor='rgba(0,0,0,.22)';c.shadowBlur=24;c.shadowOffsetY=8;rr(c,-20,780,540,270,16);c.fillStyle=t.paper;c.fill();c.restore();
-  if(S.show.tag&&S.tag.trim()){c.save();c.translate(52,900);c.rotate(-Math.PI/2);spacedF(c,S.tag.trim().toUpperCase(),0,0,fntL(26,0,0),7,t.ink,'center');c.restore()}
-  c.fillStyle=t.ink;c.fillRect(104,830,2,150);
-  const ny=drawNameBlock(c,320,826,370,{name:84,kana:26,kanaH:38,align:'center',roleS:30,roleH:44});
-  const pl=PLT();if(pl)txt(c,pl,500,1050,{size:22,id:S.fBody,color:t.muted,align:'right',maxW:240});
-  let cy=drawTitle(c,70,1100,430,64,2,t.ink)+14;
-  cy=quoteBar(c,70,cy,430,26,3);cy=chipRow(c,70,cy+4,50,430);
-  if(S.show.hoDesc&&S.hoDesc.trim())hoBlock(c,70,cy,430,{size:1,descSize:24,maxDesc:2});}},
- poster:{n:'縦書きポスター',r:'縦3:4',desc:'巨大な縦書きタイトルを重ねる映画ポスター風。背景透過の立ち絵なら、後ろにアップを敷けます。背景のあるイラストは「枠で切り抜く」をオンにすると全面に敷きます（このときアップは出ません）。',W:1200,H:1600,def:{clip:0},d(c){
-  const W=1200,H=1600,t=TH();
-  const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,mix(S.sub,'#000000',.3));g.addColorStop(1,mix(S.main,'#000000',.4));c.fillStyle=g;c.fillRect(0,0,W,H);
-  if(S.zoom2.on&&!S.img.clip)drawZoom(c,0,0,W,H,{tint:mix(S.sub,'#000000',.35),tintA:.45,fill:'rgba(0,0,0,0)',border:t.ink});
-  drawMain(c,0,0,W,H);
-  const og=c.createLinearGradient(0,0,W*.75,0);og.addColorStop(0,'rgba(8,8,12,.85)');og.addColorStop(1,'rgba(8,8,12,0)');c.fillStyle=og;c.fillRect(0,0,W,H);
-  const bg=c.createLinearGradient(0,H*.72,0,H);bg.addColorStop(0,'rgba(8,8,12,0)');bg.addColorStop(1,'rgba(8,8,12,.75)');c.fillStyle=bg;c.fillRect(0,H*.72,W,H*.28);
-  emblem(c,130,112,78,'none',{col:t.main});
-  const cols=titleCols(2),sz=vfit(longestOf(cols),1040,220,1.04),gap=sz*1.18,X0=70+sz*.5+(cols.length-1)*gap;
-  c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=26;
-  cols.forEach((s,i)=>vtext(c,s,X0-i*gap,210,sz,{id:S.fTitle,color:'#ffffff',step:1.04}));c.restore();
-  if(hasLogo())logoH(c,230,112,520,150);else sysMarkV(c,X0+sz*.5+46,210,32,16,'rgba(255,255,255,.85)',80,700);
-  const hy2=hoBlock(c,1130,80,520,{align:'right',size:48,color:'#ffffff',descColor:'rgba(255,255,255,.88)',descSize:25,maxDesc:5});
-  palette(c,1130,Math.max(hy2,170)+10,38,'right');
-  let qz=38*S.quoteScale,qs;
-  for(;;){qs=vChunks(S.show.quote?S.quote:'',Math.max(3,Math.floor((560-(S.vquoteStyle==='stair'?3*qz*1.6:0))/(qz*1.1))),99);if(qs.length<=4||qz<=20)break;qz*=.94}qs=qs.slice(0,4);
-  qs.forEach((s,i)=>{const len=[...s].length*qz*1.1,xr=1096-i*qz*1.9,off=vStair(i,qz);c.fillStyle='rgba(0,0,0,.88)';c.fillRect(xr-qz*.78,900+off,qz*1.56,len+40);vtext(c,s,xr,920+off,qz,{id:S.fBody,color:'#ffffff',step:1.1})});
-  let ny=1330;
-  if(S.show.kana&&S.kana.trim()){const fs=fit(c,S.name,620,84*S.nameScale,S.fTitle,true);c.font=fnt(fs,S.fTitle,true);kanaH(c,S.kana,70,ny,'left',c.measureText(S.name).width,26,'rgba(255,255,255,.8)');ny+=48}
-  txt(c,S.name,70,ny+30,{size:84*S.nameScale,id:S.fTitle,color:'#ffffff',maxW:620,stroke:S.strokeOn?[S.strokeColor,12]:null});ny+=96;
-  if(S.show.role&&S.role.trim()){txt(c,S.role,70,ny,{size:32,id:S.fBody,color:'rgba(255,255,255,.88)',maxW:600});ny+=50}
-  const pl=PLT();if(pl)txt(c,pl,70,ny,{size:24,id:S.fBody,color:'rgba(255,255,255,.7)',maxW:400});}},
- comic:{n:'コミック',r:'縦3:4',desc:'太い枠・方眼・ハーフトーン・斜めの色面。白フチの立ち絵、星形の属性タグ、斜めの英字名。にぎやかな縦型。',W:1200,H:1600,def:{clip:0},d(c){
-  const W=1200,H=1600,t=TH(),frame=lum(S.ink)<.5?S.ink:'#111111';
-  c.fillStyle=frame;c.fillRect(0,0,W,H);
-  c.save();rr(c,60,80,1080,1440,14);c.clip();
-  const gb=mix(S.paper,'#8c8c8c',.38);bgPaper(c,W,H,gb,mix(gb,'#000000',.32));
-  c.beginPath();c.moveTo(40,200);c.lineTo(1160,760);c.lineTo(1160,1090);c.lineTo(40,520);c.closePath();c.fillStyle=t.main;c.fill();
-  c.save();c.clip();halftone(c,W,H,mix(S.main,'#000000',.42),4.5,20);c.restore();c.restore();
-  if(S.winShape==='default'){c.save();rr(c,690,860,430,430,18);c.fillStyle='#ffffff';c.fill();c.restore();
-    drawZoom(c,704,874,402,402,{path:()=>rr(c,704,874,402,402,10)});rr(c,690,860,430,430,18);c.lineWidth=6;c.strokeStyle=frame;c.stroke()}
-  else drawZoom(c,690,860,430,430,{border:frame});
-  const en=enLines(),inkO=frame;
-  const word=(s,x,y,a,mw)=>{c.save();c.translate(x,y);c.rotate(a);lat(c,s,0,0,200,inkO,{outline:20,fill:'#ffffff',italic:1,maxW:mw,align:'center'});c.restore()};
-  drawMain(c,150,110,840,1400);
-  if(en.length){word(en[0],620,390,.5,520);if(en[1])word(en[1],840,1270,.42,440)}
-  emblem(c,190,250,150,'burst',{border:frame});
-  if(S.show.org&&S.org.trim()){rr(c,830,34,300,310,26);c.fillStyle=t.main;c.fill();c.lineWidth=12;c.strokeStyle=frame;c.stroke();
-    c.font=fnt(52,S.fTitle,true);const L=wrap(c,S.org.trim(),250).slice(0,3),lh=64,y0=190-(L.length*lh)/2+lh/2+10;L.forEach((s,i)=>txt(c,s,980,y0+lh*i,{size:52,id:S.fTitle,color:t.on,align:'center',maxW:260}))}
-  badge(c,92,430,54);
-  palette(c,1130,362,40,'right');
-  const nsz=vfit(S.name,470,128*S.nameScale);
-  vtext(c,S.name,150,590,nsz,{id:S.fTitle,color:'#ffffff',stroke:[frame,14]});
-  if(S.show.kana&&S.kana.trim())kanaV(c,S.kana,150+nsz*.68,590,[...S.name].length*nsz*1.08,30,{id:S.fBody,color:frame,stroke:[S.paper,8]});
-  badgeList().slice(0,3).forEach((s,i)=>{const cy=1170+i*150;diamond(c,128,cy,68,'#ffffff',frame,5);txt(c,s,128,cy+2,{size:34,id:S.fBody,color:frame,align:'center',maxW:84})});
-  if(S.show.quote&&S.quote.trim()&&S.quoteStyle==='stair')stairQuote(c,560,0,540,34,3,{bottom:1496,bar:frame,maxH:420});
-  else if(S.show.quote&&S.quote.trim()){const q=S.quoteScale;c.font=fnt(32*q,S.fBody,true);const L=wrap(c,S.quote.trim(),460).slice(0,Math.max(2,Math.floor(300/(46*q)))),bh=L.length*46*q+44;
-    c.fillStyle='#ffffff';c.fillRect(590,1496-bh,500,bh);c.lineWidth=5;c.strokeStyle=frame;c.strokeRect(590,1496-bh,500,bh);
-    L.forEach((s,i)=>txt(c,s,610,1496-bh+22+46*q*(i+.5),{size:32*q,id:S.fBody,color:frame}))}
-  const pl=PLT();if(pl)txt(c,pl,90,1488,{size:24,id:S.fBody,color:frame,maxW:300});}},
- tri:{n:'斜めトライアングル',r:'縦3:4',desc:'左の色帯と右下の三角。大きなタイトルを絵の手前に、英字名を絵の奥に重ねる、落ち着いた縦型。',W:1200,H:1600,def:{clip:0},d(c){
-  const W=1200,H=1600,t=TH(),tb=mix(S.ink,S.paper,.93);bgPaper(c,W,H,tb,mix(S.ink,tb,.9));
-  drawZoom(c,0,0,300,H,{tint:t.main,tintA:.55,fill:t.main});
-  c.fillStyle=t.sub;c.beginPath();c.moveTo(W,700);c.lineTo(W,H);c.lineTo(480,H);c.closePath();c.fill();
-  c.fillStyle=t.ink;c.fillRect(1128,70,3,1190);sysMarkV(c,1090,100,34,12,t.ink,110,800);
-  emblem(c,150,118,84,'none',{col:t.on});
-  if(S.show.quote&&S.quote.trim()&&S.quoteStyle==='stair')stairQuote(c,320,1190,320,30,6,{maxH:370});
-  else if(S.show.quote&&S.quote.trim()){const q=S.quoteScale;c.font=fnt(38*q,S.fBody,false);const L=wrap(c,S.quote.trim(),270).slice(0,Math.max(3,Math.floor(370/(60*q))));L.forEach((s,i)=>txt(c,s,326,1190+i*60*q,{size:36*q,id:S.fBody,bold:false,color:mix(S.ink,S.paper,.45)}))}
-  const en=enLines();if(en.length){const ls=en.slice(0,2);ls.forEach((s,i)=>lat(c,s.toUpperCase(),1160,1235+i*195-(ls.length<2?60:0),200,t.onSub,{bold:0,align:'right',maxW:340}))}
-  drawMain(c,300,90,880,1490);
-  const cols=S.show.title&&S.title.trim()?S.title.trim().split('\n').slice(0,3).map(s=>s.trim()).filter(Boolean):[];
-  cols.forEach((s,i)=>txt(c,s,150,360+i*170,{size:150,id:S.fTitle,color:t.ink,maxW:620,stroke:[S.paper,16]}));
-  if(cols.length){c.fillStyle=t.ink;c.fillRect(160,270,300,3);c.fillRect(160,360+cols.length*170-60,200,3)}
-  const nsz=vfit(S.name,520,96*S.nameScale);
-  vtext(c,S.name,168,960,nsz,{id:S.fTitle,color:t.on,stroke:S.strokeOn?[S.strokeColor,10]:null});
-  if(S.show.kana&&S.kana.trim())kanaV(c,S.kana,168+nsz*.62,960,[...S.name].length*nsz*1.08,26,{id:S.fBody,color:t.on});
-  if(S.show.role&&S.role.trim())vtext(c,S.role,56,960,vfit(S.role,520,28),{id:S.fBody,color:t.on});
-  palette(c,1080,50,38,'right');
-  const hy=hoBlock(c,340,56,560,{size:44,descSize:25,maxDesc:2,descColor:t.ink});
-  const pl=PLT();if(pl)txt(c,pl,340,hy+22,{size:24,id:S.fBody,color:t.muted,maxW:400});
-  chipRow(c,330,1500,48,500)}},
- cinema:{n:'シネマ',r:'縦3:4',desc:'白地に広い帯。左に大きなアップ、右に全身、縦書きのセリフ。字間を広くとった静かな縦型。',W:1200,H:1600,def:{clip:0},d(c){
-  const W=1200,H=1600,t=TH();bgPaper(c,W,H);
-  if(hasLogo())logoH(c,70,92,560,110);else{const sy=sysTxt();if(sy)spacedF(c,sy,70,96,fntL(28,0,1),18,t.ink)}
-  if(S.show.title&&S.title.trim())spacedJP(c,S.title.trim().replace(/\n/g,' '),70,170,64,.34,t.ink,820);
-  palette(c,1130,34,26,'right');
-  hoBlock(c,1130,82,360,{align:'right',size:30,descSize:20,maxDesc:3});
-  const g=c.createLinearGradient(0,0,W,0);g.addColorStop(0,t.main);g.addColorStop(1,mix(S.main,S.sub,.55));
-  c.fillStyle=g;c.fillRect(0,270,W,1170);
-  drawZoom(c,0,270,780,1170,{tint:t.main,tintA:.18,fill:t.main});
-  c.save();c.globalAlpha=.55;c.fillStyle=g;c.fillRect(640,270,W-640,1170);c.restore();
-  drawMain(c,520,240,660,1230);
-  let cz=36*S.quoteScale,qs;
-  for(;;){qs=vChunks(S.show.quote?S.quote:'',Math.max(3,Math.floor((1050-(S.vquoteStyle==='stair'?3*cz*1.6:0))/(cz*1.7))),99);if(qs.length<=4||cz<=16)break;cz*=.94}qs=qs.slice(0,4);
-  c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=14;qs.forEach((s,i)=>vtext(c,s,1138-i*cz*1.6,330+vStair(i,cz),cz,{id:S.fBody,color:'#ffffff',step:1.7,bold:false}));c.restore();
-  emblem(c,130,1360,76,'none',{col:'rgba(255,255,255,.9)'});
-  if(S.show.tag&&S.tag.trim())spaced(c,S.tag.trim().toUpperCase(),70,1508,34,20,t.ink);
-  spacedJP(c,S.name,70,1562,46*S.nameScale,.5,t.ink,720);
-  if(S.show.role&&S.role.trim())txt(c,S.role,1130,1562,{size:30,id:S.fBody,color:t.muted,align:'right',maxW:360});
-  const pl=PLT();if(pl)txt(c,pl,1130,1512,{size:24,id:S.fBody,color:t.muted,align:'right',maxW:300})}},
- cyber:{n:'サイバー',r:'縦3:4',desc:'白地に回路の線、斜めの黒帯、網点のアップ。左下の黒いパーツの進捗バーは、HOの番号の数だけ塗られます。',W:1200,H:1600,def:{clip:0},d(c){
-  const W=1200,H=1600,t=TH(),blk=lum(S.ink)<.5?S.ink:'#111111';bgPaper(c,W,H);
-  /* 上段：シナリオ名・HO */
-  const T1=titleCols(1)[0];if(T1)txt(c,'『'+T1.replace(/\n/g,' ')+'』',80,84,{size:44,id:S.fTitle,color:t.ink,maxW:600,bold:false});
-  const hy=hoBlock(c,80,118,560,{size:50,maxDesc:1,descSize:22});
-  /* 右上：斜めの黒帯とパレット */
-  c.fillStyle=blk;for(let i=0;i<4;i++){const x=756+i*50;c.beginPath();c.moveTo(x+16,30);c.lineTo(x+62,30);c.lineTo(x+46,80);c.lineTo(x,80);c.closePath();c.fill()}
-  c.strokeStyle=blk;c.lineWidth=5;c.lineJoin='round';c.beginPath();c.moveTo(744,98);c.lineTo(940,98);c.lineTo(1018,16);c.lineTo(W+10,16);c.stroke();
-  palette(c,1150,44,46,'right');
-  /* 回路の線 */
-  c.lineWidth=4;c.strokeStyle=blk;c.fillStyle=blk;
-  const dot=(x,y)=>{c.beginPath();c.arc(x,y,8,0,7);c.fill()};
-  c.beginPath();c.moveTo(24,274);c.lineTo(340,274);c.lineTo(396,242);c.lineTo(740,242);c.stroke();dot(24,274);dot(748,242);
-  c.beginPath();c.moveTo(196,290);c.lineTo(340,290);c.lineTo(384,262);c.lineTo(500,262);c.stroke();dot(196,290);dot(508,262);
-  c.beginPath();c.moveTo(548,262);c.lineTo(716,262);c.stroke();dot(548,262);dot(724,262);
-  /* 名前 */
-  const ny=drawNameBlock(c,80,304,540,{name:120,kana:30,kanaH:44,roleS:34,roleH:46});
-  const pl=PLT();if(pl)txt(c,pl,84,ny+12,{size:24,id:S.fBody,color:t.muted,maxW:400});
-  /* 帯（アップ＋網点） */
-  drawZoom(c,0,580,W,760,{tint:t.main,tintA:.45,fill:mix(S.main,S.paper,.4)});
-  c.save();c.beginPath();c.rect(0,580,W,760);c.clip();halftone(c,W,H,'rgba(255,255,255,.2)',2.4,9);c.restore();
-  /* 足もとの網目 */
-  c.strokeStyle=mix(S.ink,S.paper,.72);c.lineWidth=3;
-  for(let i=0;i<7;i++){const x0=640+i*100;c.beginPath();c.moveTo(x0,1346);c.quadraticCurveTo(x0-18-i*16,1470,x0-80-i*30,1600);c.stroke()}
-  for(let j=0;j<5;j++){const y=1370+j*44;c.beginPath();c.moveTo(640,y);c.quadraticCurveTo(900,y+34+j*6,1200,y-14);c.stroke()}
-  /* 全身 */
-  drawMain(c,500,170,690,1420);
-  /* 左下の黒パーツと進捗バー */
-  c.fillStyle=blk;c.beginPath();c.moveTo(0,1330);c.lineTo(54,1330);c.lineTo(54,1446);c.lineTo(184,1566);c.lineTo(184,1600);c.lineTo(0,1600);c.closePath();c.fill();
-  c.strokeStyle=t.paper;c.lineWidth=3;c.beginPath();c.moveTo(0,1470);c.lineTo(34,1500);c.lineTo(34,1600);c.stroke();rr(c,22,1514,18,58,9);c.stroke();
-  c.fillStyle=t.paper;[1560,1578,1596].forEach(y=>{c.beginPath();c.arc(31,y-12,3.5,0,7);c.fill()});
-  for(let i=0;i<6;i++){c.save();c.translate(0,0);c.beginPath();const x=208+i*60;c.moveTo(x+22,1500);c.lineTo(x+74,1500);c.lineTo(x+52,1566);c.lineTo(x,1566);c.closePath();c.restore()}
-  const m=String(S.ho).match(/\d+/),fill=m?clamp(parseInt(m[0],10),0,6):3;
-  for(let i=0;i<6;i++){const x=208+i*60;c.beginPath();c.moveTo(x+22,1500);c.lineTo(x+74,1500);c.lineTo(x+52,1566);c.lineTo(x,1566);c.closePath();
-    if(i<fill){c.fillStyle=blk;c.fill()}else{c.lineWidth=3;c.strokeStyle=blk;c.stroke()}}
-  c.strokeStyle=blk;c.lineWidth=3;c.beginPath();c.moveTo(210,1588);c.lineTo(380,1588);c.lineTo(404,1574);c.lineTo(560,1574);c.stroke();
-  c.fillStyle=t.paper;c.beginPath();c.moveTo(572,1574);c.lineTo(560,1562);c.lineTo(548,1574);c.lineTo(560,1586);c.closePath();c.fill();c.stroke();
-  /* セリフ・属性タグ */
-  let qy=quoteBar(c,214,1348,420,22,3);chipRow(c,214,qy+2,42,420);
-  if(S.show.tag&&S.tag.trim())lat(c,S.tag.trim(),W-30,H-84,26,t.ink,{italic:1,align:'right',maxW:420});
-  emblem(c,1090,660,64,'none',{col:'rgba(255,255,255,.95)'});}},
- wide:{n:'ワイド',r:'横4:3',desc:'左に大きなアップとタイトル、右に全身と名札。ココフォリアなど横長の枠向けの横型。',W:1600,H:1200,def:{clip:0},d(c){
-  const W=1600,H=1200,t=TH();bgPaper(c,W,H);
-  const poly=()=>{c.beginPath();c.moveTo(0,0);c.lineTo(940,0);c.lineTo(760,H);c.lineTo(0,H);c.closePath()};
-  drawZoom(c,0,0,940,H,{path:poly,tint:t.main,tintA:.38,fill:t.main});
-  c.save();poly();c.clip();const bg=c.createLinearGradient(0,H*.5,0,H);bg.addColorStop(0,'rgba(8,8,12,0)');bg.addColorStop(1,'rgba(8,8,12,.7)');c.fillStyle=bg;c.fillRect(0,0,W,H);c.restore();
-  c.strokeStyle=t.main;c.lineWidth=12;c.beginPath();c.moveTo(940,0);c.lineTo(760,H);c.stroke();
-  if(hasLogo())logoH(c,70,92,600,120);else{const sy=sysTxt();if(sy)spaced(c,sy,70,92,30,14,'#ffffff')}
-  emblem(c,150,230,96,'none',{col:'rgba(255,255,255,.92)'});
-  drawMain(c,520,40,780,1130);
-  drawTitle(c,70,830,660,118,2,'#ffffff');
-  palette(c,1540,28,30,'right');
-  hoBlock(c,1540,82,440,{align:'right',size:48,descSize:24,maxDesc:5});
-  c.save();c.shadowColor='rgba(0,0,0,.22)';c.shadowBlur=24;c.shadowOffsetY=8;rr(c,1070,440,470,310,16);c.fillStyle=t.paper;c.fill();c.restore();
-  drawNameBlock(c,1305,476,410,{name:92,kana:26,kanaH:38,align:'center',roleS:32,roleH:46});
-  const pl=PLT();if(pl)txt(c,pl,1520,730,{size:22,id:S.fBody,color:t.muted,align:'right',maxW:260});
-  let cy=chipRow(c,1070,790,50,470);quoteBar(c,1070,cy+10,470,28,4)}}
+ lab:{n:'調査ファイル',desc:'書類フォルダ風。クリップで留めた顔写真、記入欄の表、丸い判子。右に全身。',def:{clip:0},d(c,W,H){
+  const t=TH();bgPaper(c,W,H,mix(S.main,S.paper,.5),mix(S.main,S.paper,.34));
+  c.lineWidth=3;c.strokeStyle=t.ink;
+  rr(c,50,24,Math.min(540,W*.44),110,20);c.fillStyle=t.paper;c.fill();c.stroke();
+  rr(c,50,96,W-100,H-136,20);c.fill();c.stroke();
+  c.fillStyle=t.paper;c.fillRect(54,92,Math.min(540,W*.44)-8,12);
+  sysH(c,80,62,Math.min(480,W*.38),54,30,t.ink);
+  palette(c,W-60,36,38,'right');
+  const L=96,lw=Math.round(W*.44)-60;
+  if(S.show.tag&&S.tag.trim())spaced(c,S.tag.trim().toUpperCase(),L,142,22,9,t.deep);
+  const ty=drawTitle(c,L,166,W*.5,62,2,t.ink);
+  c.fillStyle=t.ink;c.fillRect(L,ty+6,W*.45,4);c.fillStyle=t.main;c.fillRect(L,ty+14,W*.2,6);
+  const cy=chipRow(c,L,ty+36,44,lw);
+  const pw=Math.min(lw-20,H*.3),ph=pw*(H>W?1.1:.94),px=L+6,py=Math.max(cy+22,ty+60);
+  drawMain(c,W*.47,150,W*.51,H-170);
+  c.save();c.translate(px+pw/2,py+ph/2);c.rotate(-.04);
+  c.shadowColor='rgba(0,0,0,.25)';c.shadowBlur=18;c.shadowOffsetY=8;c.fillStyle='#ffffff';c.fillRect(-pw/2,-ph/2,pw,ph);c.shadowColor='transparent';
+  drawZoom(c,-pw/2+14,-ph/2+14,pw-28,ph-28);
+  c.strokeStyle='#8d8d97';c.lineWidth=7;rr(c,pw*.16,-ph/2-34,36,104,18);c.stroke();rr(c,pw*.16+10,-ph/2-16,16,68,8);c.stroke();c.restore();
+  let y=py+ph+34;const step=H>W?66:60,vx=L+116,vw=lw-112;
+  const label=(s,yy)=>{c.fillStyle=t.ink;c.fillRect(L,yy,100,40);txt(c,s,L+50,yy+21,{size:20,id:S.fBody,color:t.paper,align:'center',maxW:90})};
+  const dots=yy=>{c.fillStyle=t.line;for(let x=L;x<L+lw;x+=12)c.fillRect(x,yy,6,2)};
+  label('氏名',y+22);
+  if(S.show.kana&&S.kana.trim()){const fs=fit(c,S.name,vw,62*S.nameScale,S.fTitle,true);c.font=fnt(fs,S.fTitle,true);kanaH(c,S.kana,vx,y+8,'left',c.measureText(S.name).width,20,t.muted)}
+  txt(c,S.name,vx,y+50,{size:62*S.nameScale,id:S.fTitle,color:t.ink,maxW:vw,stroke:S.strokeOn?[S.strokeColor,10]:null});dots(y+90);y+=104;
+  const rows=[];
+  if(S.show.ho&&(S.ho.trim()||S.hoTitle.trim()))rows.push([S.ho.trim()||'HO',S.hoTitle]);
+  if(S.show.role&&S.role.trim())rows.push(['職業',S.role]);
+  if(S.show.org&&S.org.trim())rows.push(['所属',S.org]);
+  if(S.show.nameEn&&S.nameEn.trim())rows.push(['ALIAS',S.nameEn]);
+  if(S.show.pl&&S.pl.trim())rows.push(['PL',S.pl]);
+  for(const[k,v]of rows){if(y+46>H-56)break;label(k,y);txt(c,v,vx,y+21,{size:30,id:S.fBody,color:t.ink,maxW:vw});dots(y+step-10);y+=step}
+  if(S.show.hoDesc&&S.hoDesc.trim()&&y<H-110){c.font=fnt(20,S.fBody,false);const n=Math.floor((H-62-y)/32);wrap(c,S.hoDesc.trim(),lw).slice(0,Math.min(4,n)).forEach((s,i)=>txt(c,s,L,y+18+i*32,{size:20,id:S.fBody,bold:false,color:t.muted}))}
+  quoteBottom(c,W*.52,H-86,W*.42,30,3);
+  c.save();c.translate(W-180,250);c.rotate(-.2);emblem(c,0,0,92,'circle',{border:t.main});c.restore()}},
+
+ poster:{n:'シアター',desc:'映画の告知風。上下の黒帯、中央のタイトル、後ろに大きなアップ。背景のあるイラストは「枠で切り抜く」をオンにすると全面に敷きます。',def:{clip:0},d(c,W,H){
+  const t=TH(),g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,mix(S.sub,'#000000',.35));g.addColorStop(1,mix(S.main,'#000000',.6));c.fillStyle=g;c.fillRect(0,0,W,H);
+  if(!S.img.clip&&S.zoom2.on)drawZoom(c,0,0,W,H,{tint:mix(S.sub,'#000000',.45),tintA:.64,fill:'rgba(0,0,0,0)',border:t.main});
+  if(S.img.clip)drawMain(c,0,0,W,H);else drawMain(c,W*.14,H*.085,W*.72,H*.86);
+  const fade=c.createLinearGradient(0,H*.44,0,H);fade.addColorStop(0,'rgba(6,6,10,0)');fade.addColorStop(.55,'rgba(6,6,10,.78)');fade.addColorStop(1,'rgba(6,6,10,.94)');c.fillStyle=fade;c.fillRect(0,H*.44,W,H*.56);
+  const tb=H*.072,bb=H*.075;c.fillStyle='#07070a';c.fillRect(0,0,W,tb);c.fillRect(0,H-bb,W,bb);
+  sysH(c,W/2,tb/2,W*.46,tb*.62,28,'#ffffff','center',14);
+  emblem(c,96,tb/2,tb*.42,'none',{col:t.main});
+  palette(c,W-40,tb/2-15,30,'right');
+  c.save();c.shadowColor='rgba(0,0,0,.7)';c.shadowBlur=16;
+  const ny=drawNameBlock(c,56,tb+36,W*.4,{color:'#ffffff',muted:'rgba(255,255,255,.8)',role:mix(S.main,'#ffffff',.35),name:72,kana:23,kanaH:34,roleS:28,roleH:42});
+  if(S.show.org&&S.org.trim())txt(c,S.org,56,ny+16,{size:24,id:S.fBody,color:'rgba(255,255,255,.75)',maxW:W*.4});
+  c.restore();
+  chipRow(c,56,ny+(S.show.org&&S.org.trim()?46:12),42,W*.4);
+  const ry=H*(H>W?.66:.615);
+  quoteBottom(c,56,ry-28,W*.5,28,3,'#ffffff');
+  c.fillStyle=t.main;c.fillRect(W*.1,ry,W*.8,4);c.fillRect(W*.1,ry+11,W*.8,1);
+  const ty=drawTitle(c,W/2,ry+30,W*.84,100,2,'#ffffff','center');
+  hoBlock(c,W/2,ty+14,W*.8,{align:'center',size:38,color:'#ffffff',descSize:20,descColor:'rgba(255,255,255,.82)',maxDesc:2});
+  const bill=[S.show.nameEn&&S.nameEn.trim().toUpperCase(),PLT()].filter(Boolean).join('　／　');
+  if(bill)txt(c,bill,W/2,H-bb/2,{size:23,id:S.fBody,color:'rgba(255,255,255,.75)',align:'center',maxW:W*.56})}},
+
+ comic:{n:'ステッカー',desc:'ステッカーを貼ったようなにぎやかな形。丸いアップ、吹き出しのセリフ、傾いた名前のリボン。',def:{clip:0},d(c,W,H){
+  const t=TH(),m=Math.min(W,H),ink=darkInk();bgPaper(c,W,H,t.main,mix(S.main,'#ffffff',.3));
+  c.beginPath();c.arc(W*.6,H*.46,m*.43,0,7);c.fillStyle=t.paper;c.fill();
+  c.save();c.setLineDash([1,24]);c.lineCap='round';c.lineWidth=10;c.strokeStyle=ink;c.beginPath();c.arc(W*.6,H*.46,m*.47,0,7);c.stroke();c.restore();
+  if(S.show.nameEn&&S.nameEn.trim())vlat(c,S.nameEn.trim().toUpperCase(),26,H*.5,28,10,ink,1);
+  drawMain(c,W*.25,H*.1,W*.7,H*.84);
+  const zr=m*.15,zx=zr+66,zy=H*.15+zr;
+  if(S.winShape==='default'){c.save();c.shadowColor='rgba(0,0,0,.28)';c.shadowBlur=18;c.shadowOffsetY=8;c.beginPath();c.arc(zx,zy,zr+16,0,7);c.fillStyle='#ffffff';c.fill();c.restore();
+    drawZoom(c,zx-zr,zy-zr,zr*2,zr*2,{path:circlePath(c,zx,zy,zr)});c.beginPath();c.arc(zx,zy,zr,0,7);c.lineWidth=4;c.strokeStyle=ink;c.stroke()}
+  else drawZoom(c,zx-zr,zy-zr,zr*2,zr*2,{border:ink});
+  badge(c,zx,zy+zr+30,52,'center');
+  badgeList().forEach((s,i)=>{const r=m*.052,x=70+r+(i%2)*r*2.05,y=zy+zr+112+r+Math.floor(i/2)*r*2.1;c.save();c.translate(x,y);c.rotate(i%2?.12:-.12);
+    c.beginPath();c.arc(0,0,r,0,7);c.fillStyle='#ffffff';c.fill();c.setLineDash([7,7]);c.lineWidth=3;c.strokeStyle=ink;c.beginPath();c.arc(0,0,r-7,0,7);c.stroke();txt(c,s,0,2,{size:r*.48,id:S.fBody,color:ink,align:'center',maxW:r*1.45});c.restore()});
+  const T1=titleCols(2).join(' ');
+  if(T1){const tw=W*.54;c.save();c.translate(30,40);c.rotate(-.03);c.globalAlpha=.94;c.fillStyle=t.paper;c.beginPath();c.moveTo(0,0);c.lineTo(tw,0);c.lineTo(tw-16,24);c.lineTo(tw,48);c.lineTo(tw-16,72);c.lineTo(tw,96);c.lineTo(0,96);c.lineTo(16,72);c.lineTo(0,48);c.lineTo(16,24);c.closePath();c.fill();c.globalAlpha=1;
+    txt(c,T1,tw/2,50,{size:50,id:S.fTitle,color:t.ink,align:'center',maxW:tw-64});c.restore()}
+  if(S.show.quote&&S.quote.trim()){const fs=28*S.quoteScale,bw=W*.35,st=S.quoteStyle==='stair'?fs*.8:0;c.font=fnt(fs,S.fBody,true);const ls=wrap(c,S.quote.trim(),bw-52-st*3).slice(0,6),bh=ls.length*fs*1.55+44,bx=W-bw-34,by=40;
+    c.save();c.shadowColor='rgba(0,0,0,.22)';c.shadowBlur=14;c.shadowOffsetY=6;rr(c,bx,by,bw,bh,38);c.fillStyle='#ffffff';c.fill();c.beginPath();c.moveTo(bx+50,by+bh-6);c.lineTo(bx+22,by+bh+52);c.lineTo(bx+110,by+bh-6);c.closePath();c.fill();c.restore();
+    ls.forEach((s,i)=>txt(c,s,bx+28+Math.min(i,3)*st,by+22+fs*1.55*(i+.5),{size:fs,id:S.fBody,color:ink}))}
+  palette(c,W-36,H*.37,36,'right');
+  if(S.show.org&&S.org.trim()){const w=W*.26,h=104,x=W-w+8,y=H*.56;c.save();c.shadowColor='rgba(0,0,0,.25)';c.shadowBlur=12;c.shadowOffsetY=6;c.beginPath();c.moveTo(x,y+h/2);c.lineTo(x+40,y);c.lineTo(W+10,y);c.lineTo(W+10,y+h);c.lineTo(x+40,y+h);c.closePath();c.fillStyle='#ffffff';c.fill();c.restore();
+    c.beginPath();c.arc(x+32,y+h/2,9,0,7);c.fillStyle=t.main;c.fill();txt(c,S.org,x+56,y+h/2+1,{size:30,id:S.fTitle,color:ink,maxW:w-84})}
+  emblem(c,W-m*.13,H*.705,m*.085,'burst',{border:ink});
+  c.save();c.translate(W/2,H*.846);c.rotate(-.025);
+  c.fillStyle=ink;c.fillRect(-W*.56,-92,W*1.12,180);c.fillStyle='#ffffff';c.fillRect(-W*.56,98,W*1.12,8);
+  const ns=fit(c,S.name,W*.72,88*S.nameScale,S.fTitle,true);c.font=fnt(ns,S.fTitle,true);const nw=c.measureText(S.name).width;
+  if(S.show.kana&&S.kana.trim())kanaH(c,S.kana,0,-62,'center',nw,23,'#ffffff');
+  txt(c,S.name,0,0,{size:ns,id:S.fTitle,color:'#ffffff',align:'center',stroke:S.strokeOn?[S.strokeColor,12]:null});
+  if(S.show.role&&S.role.trim())txt(c,S.role,0,60,{size:28,id:S.fBody,color:mix(S.main,'#ffffff',.4),align:'center',maxW:W*.7});
+  c.restore();
+  sysH(c,W/2,H-36,W*.38,42,24,ink,'center');
+  const pl=PLT();if(pl)txt(c,pl,36,H-36,{size:23,id:S.fBody,color:ink,maxW:W*.24});
+  if(S.show.hoDesc&&S.hoDesc.trim()){c.font=fnt(19,S.fBody,false);wrap(c,S.hoDesc.trim(),W*.24).slice(0,3).forEach((s,i)=>txt(c,s,48,H*.715+i*30,{size:19,id:S.fBody,bold:false,color:ink,stroke:[S.main,7]}))}}},
+
+ tri:{n:'デスクトップ',desc:'パソコンの画面風。全身・アップ・プロフィールを別々のウィンドウに収めます。',def:{clip:0},d(c,W,H){
+  const t=TH(),ink=darkInk();bgPaper(c,W,H,mix(S.main,S.paper,.6),mix(S.main,S.paper,.42));
+  rr(c,40,28,W-80,78,39);c.fillStyle=t.paper;c.fill();c.lineWidth=3;c.strokeStyle=ink;c.stroke();
+  c.lineWidth=5;c.beginPath();c.arc(84,64,15,0,7);c.stroke();c.beginPath();c.moveTo(95,76);c.lineTo(108,89);c.stroke();
+  const T1=titleCols(2).join(' ');if(T1)txt(c,T1,132,68,{size:40,id:S.fTitle,color:t.ink,maxW:W*.52});
+  sysH(c,W-76,67,W*.28,44,23,t.ink,'right',5);
+  const lx=40,lw=Math.round(W*.37),top=134,wx=lx+lw+26,ww=W-wx-40,wh=H-top-114;
+  winBox(c,wx,top,ww,wh,'CHARACTER.png');
+  c.save();rr(c,wx,top,ww,wh,18);c.clip();c.fillStyle=t.soft;c.fillRect(wx+2,top+50,ww-4,wh-52);c.restore();
+  drawMain(c,wx-6,top+34,ww+12,wh-20);
+  const zh=Math.round(H*.28);winBox(c,lx,top,lw,zh,'ZOOM.png');drawZoom(c,lx+12,top+62,lw-24,zh-74,{path:()=>rr(c,lx+12,top+62,lw-24,zh-74,8)});
+  const py=top+zh+22,ph=Math.round(H*.37);winBox(c,lx,py,lw,ph,'PROFILE.txt');
+  let y=drawNameBlock(c,lx+26,py+66,lw-52,{name:60,kana:20,kanaH:30,roleS:25,roleH:36});
+  if(S.show.nameEn&&S.nameEn.trim()){lat(c,S.nameEn,lx+26,y+10,26,t.muted,{maxW:lw-52,italic:1});y+=34}
+  if(S.show.org&&S.org.trim()){txt(c,S.org,lx+26,y+14,{size:23,id:S.fBody,color:t.ink,maxW:lw-52});y+=36}
+  if(y<py+ph-60)hoBlock(c,lx+26,y+10,lw-52,{size:30,descSize:18,maxDesc:Math.max(1,Math.floor((py+ph-y-100)/30))});
+  const pl=PLT();if(pl)txt(c,pl,lx+lw-22,py+ph-24,{size:19,id:S.fBody,color:t.muted,align:'right',maxW:lw*.6});
+  const qy=py+ph+22;
+  if(S.quoteStyle==='stair')stairQuote(c,lx,qy,lw+60,26,5,{maxH:H-qy-44});else quoteBar(c,lx,qy,lw,26,3);
+  chipRow(c,wx+16,H-86,46,ww*.5);
+  palette(c,wx+ww-18,top+68,30,'right');
+  emblem(c,wx+70,top+130,62,'circle')}},
+
+ cinema:{n:'マガジン',desc:'雑誌の表紙風。上に大きなロゴ（システム名）、右に縦書きのセリフ、下にタイトルと名前。',def:{clip:0},d(c,W,H){
+  const t=TH(),ink=darkInk();bgPaper(c,W,H);
+  if(S.zoom2.on)drawZoom(c,0,0,W,H,{tint:t.paper,tintA:.8,fill:t.paper,border:t.line});
+  if(hasLogo()){const[w]=logoFit(W*.8,H*.11);logoH(c,W/2-w/2,H*.078,W*.8,H*.11)}
+  else{const mast=sysTxt()||(S.show.nameEn?S.nameEn.trim().toUpperCase():'');if(mast)lat(c,mast,W/2,H*.08,H*.115,t.main,{align:'center',maxW:W*.93})}
+  c.fillStyle=t.ink;c.fillRect(40,H*.142,W-80,4);c.fillRect(40,H*.142+10,W-80,1);
+  drawMain(c,W*.18,H*.09,W*.66,H*.9);
+  spaced(c,'ISSUE',46,H*.182,19,7,t.ink);emblem(c,104,H*.228,56,'none',{col:t.ink});
+  let y=H*.285;y=hoBlock(c,44,y,W*.29,{size:40,descSize:20,maxDesc:6});c.fillStyle=t.main;c.fillRect(44,y+12,90,9);chipRow(c,44,y+44,44,W*.3);
+  palette(c,W-40,H*.157,28,'right');
+  vQuote(c,W-72,H*.215,H*.44,36,{bar:'rgba(10,10,14,.86)',color:'#ffffff'});
+  const by=H*.755;
+  c.save();c.globalAlpha=.9;c.fillStyle=t.paper;c.fillRect(0,by,W*.57,H*.155);c.restore();c.fillStyle=t.main;c.fillRect(0,by,14,H*.155);
+  const T1=titleCols(2).join(' ');if(T1)drawTitle(c,44,by+16,W*.5,70,2,t.ink);
+  const bw=W*.39,bx=W-bw-30,bh=H*.19,y0=H*.69;
+  c.save();c.shadowColor='rgba(0,0,0,.25)';c.shadowBlur=22;c.shadowOffsetY=10;c.fillStyle=ink;c.fillRect(bx,y0,bw,bh);c.restore();
+  drawNameBlock(c,bx+bw-26,y0+(bh-146)/2,bw-52,{align:'right',color:'#ffffff',muted:'rgba(255,255,255,.75)',role:mix(S.main,'#ffffff',.35),name:60,kana:20,kanaH:30,roleS:25,roleH:36});
+  if(S.show.org&&S.org.trim()){c.font=fnt(24,S.fBody,true);const w=Math.min(bw,c.measureText(S.org).width+40);c.fillStyle=t.main;c.fillRect(bx+bw-w,y0-48,w,48);txt(c,S.org,bx+bw-20,y0-23,{size:24,id:S.fBody,color:t.on,align:'right',maxW:w-40})}
+  c.fillStyle='#ffffff';c.fillRect(38,H-104,236,68);barcode(c,48,H-96,214,52,'#111111');
+  const pl=PLT();if(pl)txt(c,pl,296,H-52,{size:22,id:S.fBody,color:t.ink,maxW:W*.22});
+  if(S.show.tag&&S.tag.trim())spaced(c,S.tag.trim().toUpperCase(),296,H-84,19,5,t.deep);
+  if(S.show.nameEn&&S.nameEn.trim()&&(sysTxt()||hasLogo()))spaced(c,S.nameEn.trim().toUpperCase(),44,by-24,24,6,t.ink)}},
+
+ cyber:{n:'HUD',desc:'観測装置の画面風。照準つきのアップ、HO番号の数だけ点くゲージ、データ表示のパネル。',def:{clip:0},d(c,W,H){
+  const t=TH(),m=Math.min(W,H),ink=t.ink;bgPaper(c,W,H);
+  c.fillStyle=ink;for(let y=140,i=0;y<H-40;y+=24,i++)c.fillRect(12,y,i%5?10:22,2);for(let x=60,i=0;x<W*.9;x+=24,i++)c.fillRect(x,H-(i%5?18:28),2,i%5?8:18);
+  c.lineWidth=3;c.strokeStyle=ink;c.strokeRect(40,32,W*.6,78);c.fillStyle=t.main;c.fillRect(40,32,14,78);
+  spaced(c,'FILE //',72,52,17,5,t.deep);const T1=titleCols(2).join(' ');if(T1)txt(c,T1,72,84,{size:36,id:S.fTitle,color:ink,maxW:W*.6-50});
+  sysH(c,W-44,54,W*.3,38,23,ink,'right',6);if(S.show.tag&&S.tag.trim())spaced(c,S.tag.trim().toUpperCase(),W-44,98,17,5,t.muted,'right');
+  const fx=W*.47,fy=140,fw=W*.49,fh=H-196;
+  c.fillStyle=mix(S.main,S.paper,.86);c.fillRect(fx,fy,fw,fh);
+  c.strokeStyle=mix(S.main,S.paper,.6);c.lineWidth=2;for(let y=fy+40;y<fy+fh;y+=40){c.beginPath();c.moveTo(fx,y);c.lineTo(fx+fw,y);c.stroke()}
+  drawMain(c,fx-10,fy-6,fw+20,fh+6);
+  c.strokeStyle=t.main;c.lineWidth=9;for(const[x,y,dx,dy]of[[fx,fy,1,1],[fx+fw,fy,-1,1],[fx,fy+fh,1,-1],[fx+fw,fy+fh,-1,-1]]){c.beginPath();c.moveTo(x+dx*70,y);c.lineTo(x,y);c.lineTo(x,y+dy*70);c.stroke()}
+  const r=m*.18,cx=66+r,cy=164+r;
+  drawZoom(c,cx-r,cy-r,r*2,r*2,{path:circlePath(c,cx,cy,r),border:ink});
+  c.lineWidth=3;c.strokeStyle=ink;c.beginPath();c.arc(cx,cy,r+10,0,7);c.stroke();
+  c.save();c.lineWidth=10;c.strokeStyle=t.main;c.setLineDash([r*.35,r*.22]);c.beginPath();c.arc(cx,cy,r+24,0,7);c.stroke();c.restore();
+  c.fillStyle=ink;[[cx-r-38,cy-1,34,3],[cx+r+4,cy-1,34,3],[cx-1,cy-r-38,3,34],[cx-1,cy+r+4,3,34]].forEach(a=>c.fillRect(...a));
+  const gy=cy+r+68,n=hoNum();
+  if(S.show.ho){txt(c,S.ho||'HO',44,gy,{size:26,id:S.fBody,color:ink,maxW:96});for(let i=0;i<6;i++){const x=150+i*46;if(i<n){c.fillStyle=t.main;c.fillRect(x,gy-15,36,30)}c.lineWidth=3;c.strokeStyle=ink;c.strokeRect(x,gy-15,36,30)}}
+  let y=chipRow(c,44,gy+34,42,W*.4);if(y===gy+34)y+=4;
+  palette(c,44,y+4,30,'left');if(S.show.palette&&S.pal.auto)y+=48;
+  const px=40,py=Math.max(y+12,H*.57),pw=W*.42,ph=H-py-52;
+  c.fillStyle=t.paper;c.fillRect(px,py,pw,ph);c.lineWidth=3;c.strokeStyle=ink;c.strokeRect(px,py,pw,ph);c.fillStyle=ink;c.fillRect(px,py,pw,38);spaced(c,'PROFILE',px+18,py+20,19,8,t.paper);
+  let q=drawNameBlock(c,px+22,py+54,pw-44,{name:60,kana:20,kanaH:30,roleS:24,roleH:34});
+  const row=(k,v)=>{if(q+34>py+ph-10)return;spaced(c,k,px+22,q+16,16,3,t.deep);txt(c,v,px+128,q+16,{size:22,id:S.fBody,color:ink,maxW:pw-150});q+=36};
+  if(S.show.nameEn&&S.nameEn.trim())row('ALIAS',S.nameEn);if(S.show.org&&S.org.trim())row('UNIT',S.org);if(S.show.pl&&S.pl.trim())row('PL',S.pl);
+  if(S.show.ho&&S.hoTitle.trim())row('ROLE',S.hoTitle);
+  if(S.show.hoDesc&&S.hoDesc.trim()&&q+40<py+ph){c.font=fnt(18,S.fBody,false);wrap(c,S.hoDesc.trim(),pw-44).slice(0,Math.floor((py+ph-q-8)/29)).forEach((s,i)=>txt(c,s,px+22,q+18+i*29,{size:18,id:S.fBody,bold:false,color:t.muted}))}
+  quoteBottom(c,fx+14,H-80,fw-30,27,3);
+  emblem(c,fx+fw-76,fy+86,60,'diamond')}},
+
+ wide:{n:'短冊',desc:'和モダン。大きな円の中にアップ、左に短冊のタイトル、右に縦書きの名前と判子。',def:{clip:0},d(c,W,H){
+  const t=TH(),m=Math.min(W,H),ink=t.ink;bgPaper(c,W,H);
+  const mx=W*.57,my=H*.4,r=m*.37;
+  drawZoom(c,mx-r,my-r,r*2,r*2,{path:circlePath(c,mx,my,r),tint:t.main,tintA:.45,fill:t.main,border:ink});
+  c.lineWidth=2;c.strokeStyle=ink;c.beginPath();c.arc(mx,my,r+18,Math.PI*.15,Math.PI*1.75);c.stroke();
+  if(S.show.nameEn&&S.nameEn.trim())lat(c,S.nameEn.trim(),W/2,H*.93,m*.11,mix(S.ink,S.paper,.84),{align:'center',italic:1,maxW:W*.8});
+  drawMain(c,W*.3,H*.07,W*.6,H*.91);
+  const sh=H*.66;c.fillStyle=ink;c.fillRect(144,0,2,44);
+  c.save();c.shadowColor='rgba(0,0,0,.2)';c.shadowBlur=14;c.shadowOffsetY=6;c.beginPath();c.moveTo(70,40);c.lineTo(220,40);c.lineTo(220,40+sh);c.lineTo(145,sh);c.lineTo(70,40+sh);c.closePath();c.fillStyle=t.sub;c.fill();c.restore();
+  c.strokeStyle=t.onSub;c.lineWidth=2;c.strokeRect(82,54,126,sh-70);
+  const cols=titleCols(2);if(cols.length){const sz=vfit(longestOf(cols),sh-130,cols.length>1?56:90);cols.forEach((s,i)=>vtext(c,s,cols.length>1?176-i*62:145,76,sz,{id:S.fTitle,color:t.onSub}))}
+  sysMarkV(c,258,70,25,10,ink,70,H*.48);
+  vQuote(c,W*.425,H*.11,H*.48,32,{color:t.ink,stroke:[S.paper,10]});
+  const nx=W-104,nsz=vfit(S.name,H*.5,100*S.nameScale),nl=[...S.name].length*nsz*1.08;
+  c.save();c.globalAlpha=.9;c.fillStyle=t.paper;c.fillRect(nx-nsz*1.2,72,nsz*2.1,nl+36);c.restore();c.fillStyle=t.main;c.fillRect(nx-nsz*1.2,72,nsz*2.1,8);
+  vtext(c,S.name,nx,94,nsz,{id:S.fTitle,color:ink,stroke:S.strokeOn?[S.strokeColor,10]:null});
+  if(S.show.kana&&S.kana.trim())kanaV(c,S.kana,nx+nsz*.68,94,nl,24,{id:S.fBody,color:t.muted});
+  if(S.show.role&&S.role.trim())vtext(c,S.role,nx-nsz*.86,94,vfit(S.role,nl,28),{id:S.fBody,color:t.deep});
+  emblem(c,nx,Math.min(H*.66,94+nl+96),60,'round',{border:t.main});
+  palette(c,nx-nsz*1.5,30,30,'right');
+  const hy=H*.745,cy=chipRow(c,56,hy,42,W*.36);
+  if((S.show.ho&&(S.ho.trim()||S.hoTitle.trim()))||(S.show.hoDesc&&S.hoDesc.trim())){c.save();c.globalAlpha=.9;c.fillStyle=t.paper;c.fillRect(40,cy+2,W*.42,Math.min(H-cy-40,190));c.restore();c.fillStyle=t.main;c.fillRect(40,cy+2,8,Math.min(H-cy-40,190));
+    hoBlock(c,64,cy+14,W*.39,{size:40,descSize:20,maxDesc:3})}
+  let by=H-76;const pl=PLT();if(pl){txt(c,pl,W-40,by,{size:23,id:S.fBody,color:t.muted,align:'right',maxW:W*.4});by-=40}
+  if(S.show.org&&S.org.trim())txt(c,S.org,W-40,by,{size:28,id:S.fTitle,color:ink,align:'right',maxW:W*.4})}}
 };
+/* 比率に応じて W,H を返す */
+for(const k in TPL)Object.defineProperties(TPL[k],{W:{get:()=>(SIZES[S.ratio]||SIZES.p)[0]},H:{get:()=>(SIZES[S.ratio]||SIZES.p)[1]}});
 
 /* ============ 全体の描画 ============ */
 function credit(c,W,H){
@@ -832,7 +892,7 @@ function drawParts(c,W,H,preview){
   if(preview&&SEL){const p=LAST.parts.find(q=>q.id===SEL);if(p){c.save();c.setLineDash([14,10]);c.lineWidth=5;c.strokeStyle='#2f7cf6';c.strokeRect(p.x-8,p.y-8,p.w+16,p.h+16);c.restore()}}}
 function render(c,k,preview){
   const tp=TPL[S.tpl]||TPL.lab,W=tp.W,H=tp.H;LAST={parts:[]};c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,W,H);
-  c.save();c.beginPath();c.rect(0,0,W,H);c.clip();tp.d(c);drawParts(c,W,H,preview);c.restore();credit(c,W,H)}
+  c.save();c.beginPath();c.rect(0,0,W,H);c.clip();tp.d(c,W,H);drawParts(c,W,H,preview);c.restore();credit(c,W,H)}
 async function ensureFonts(){
   const text=[S.title,S.name,S.kana,S.role,S.org,S.ho,S.hoTitle,S.hoDesc,S.pl,S.quote,S.badges,CREDIT,'PL：0123456789'].join('');
   const lt=[S.sysText,S.edition,S.tag,S.nameEn,'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'].join('');
@@ -857,7 +917,7 @@ const DB={
 let saveT=0;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>DB.set('state',JSON.parse(JSON.stringify(S))),400)};
 function merge(saved){const d=DEF();if(!saved||typeof saved!=='object'||saved.v!==3)return d;
   const o={...d,...saved,show:{...d.show,...(saved.show||{})},img:{...d.img,...(saved.img||{})},outline:{...d.outline,...(saved.outline||{})},zoom2:{...d.zoom2,...(saved.zoom2||{})},logo:{...d.logo,...(saved.logo||{})},palette:d.palette.map((v,i)=>(saved.palette&&saved.palette[i])||v),pal:{...d.pal,...(saved.pal||{})},items:Array.isArray(saved.items)?saved.items:[]};
-  if(!TPL[o.tpl])o.tpl='lab';return o}
+  if(!TPL[o.tpl])o.tpl='lab';if(!SIZES[saved.ratio])o.ratio=saved.tpl==='wide'?'l':'p';return o}
 
 /* ============ 画像 ============ */
 function loadImgBlob(b){if(IMGURL)URL.revokeObjectURL(IMGURL);IMGURL=URL.createObjectURL(b);const im=new Image();im.onload=()=>{IMG=im;SIL=null;draw()};im.onerror=()=>toast('読み込めませんでした');im.src=IMGURL}
@@ -876,7 +936,7 @@ $('#resetPos').onclick=()=>{S.img.x=0;S.img.y=0;S.img.zoom=1;Object.assign(S.zoo
 const getP=p=>p.split('.').reduce((o,k)=>o[k],S);
 const setP=(p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((o,k)=>o[k],S)[l]=v};
 function buildUI(){
-  $('#tplList').innerHTML=Object.entries(TPL).map(([id,t])=>`<button class="chip" data-v="${id}">${t.n}<span class="rt">${t.r}</span></button>`).join('');
+  $('#tplList').innerHTML=Object.entries(TPL).map(([id,t])=>`<button class="chip" data-v="${id}">${t.n}</button>`).join('');
   $('#sysList').innerHTML=SYSTEMS.map(s=>`<button class="chip" data-v="${s.id}">${s.n}</button>`).join('');
   $('#themeList').innerHTML=THEMES.map(t=>`<button class="chip" data-v="${t.id}"><span class="sw" style="background:${t.main}"></span>${t.n}</button>`).join('');
   $$('.fontSel').forEach(s=>s.innerHTML=FONTS.map(f=>`<option value="${f.id}">${f.n}</option>`).join(''));
@@ -954,7 +1014,7 @@ document.addEventListener('click',e=>{
 
 /* ============ マイテンプレート ============ */
 let MY=[],MYSEL=null;
-const MYKEYS=['tpl','theme','main','sub','paper','ink','pattern','fTitle','fBody','fLatin','nameScale','strokeOn','strokeColor','winShape','badgeShape','quoteStyle','vquoteStyle','quoteScale','nPal','outL','shadow'];
+const MYKEYS=['tpl','ratio','theme','main','sub','paper','ink','pattern','fTitle','fBody','fLatin','nameScale','strokeOn','strokeColor','winShape','badgeShape','quoteStyle','vquoteStyle','quoteScale','nPal','outL','shadow'];
 const myId=()=>'m'+Math.random().toString(36).slice(2,8);
 const saveMy=()=>DB.set('mytpls',JSON.parse(JSON.stringify(MY)));
 function snapshot(){
@@ -964,7 +1024,7 @@ function snapshot(){
 function applySnapshot(d){
   if(!d||!TPL[d.tpl])return false;
   S.items.forEach(it=>{DB.set('item:'+it.id,undefined);delete ITEMIMG[it.id]});
-  MYKEYS.forEach(k=>{if(d[k]!==undefined)S[k]=d[k]});
+  MYKEYS.forEach(k=>{if(d[k]!==undefined)S[k]=d[k]});if(!SIZES[d.ratio])S.ratio=d.tpl==='wide'?'l':'p';
   if(d.palette)S.palette=S.palette.map((v,i)=>d.palette[i]||v);
   if(d.show)S.show={...S.show,...d.show};if(d.img)S.img={...S.img,...d.img};if(d.outline)S.outline={...S.outline,...d.outline};
   if(d.zoom2)S.zoom2={...S.zoom2,...d.zoom2};if(d.logo)S.logo={...S.logo,...d.logo};if(d.pal)S.pal={...S.pal,...d.pal};
